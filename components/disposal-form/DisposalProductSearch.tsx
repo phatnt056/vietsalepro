@@ -1,0 +1,174 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Package } from 'lucide-react';
+import { Product } from '../../types';
+
+interface DisposalProductSearchProps {
+  /** Danh sách toàn bộ sản phẩm để search */
+  products: Product[];
+  /** Giá trị ô search (controlled bởi parent) */
+  searchValue: string;
+  /** Có hiển thị dropdown hay không */
+  open: boolean;
+  /** Yêu cầu đóng dropdown */
+  onRequestClose: () => void;
+  /** Khi chọn 1 SP (click hoặc Enter) */
+  onSelectProduct: (product: Product) => void;
+  /** Số lượng mục hiển thị tối đa */
+  maxItems?: number;
+}
+
+/**
+ * DisposalProductSearch — Popover autocomplete sản phẩm cho xuất hủy.
+ *
+ * Cấu trúc:
+ * - Mount bên trong VoucherFormLayout qua slot `searchSlot` để nằm sát dưới ô search.
+ * - Hiển thị danh sách sản phẩm lọc theo `searchValue` (name / code / barcode).
+ * - Hỗ trợ keyboard: ArrowUp/Down để di chuyển highlight, Enter chọn, Esc đóng.
+ *
+ * Style: dùng class `.ig-popover` (slate-neutral, không màu mè).
+ */
+export const DisposalProductSearch: React.FC<DisposalProductSearchProps> = ({
+  products,
+  searchValue,
+  open,
+  onRequestClose,
+  onSelectProduct,
+  maxItems = 8,
+}) => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const popoverRef = useRef<HTMLDivElement | null>(null);
+  const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  // Lọc sản phẩm theo từ khoá. Bỏ qua dấu cách thừa.
+  const filtered = useMemo(() => {
+    const q = searchValue.trim().toLowerCase();
+    if (!q) return products.slice(0, maxItems);
+    return products
+      .filter((p) => {
+        return (
+          (p.name || '').toLowerCase().includes(q) ||
+          (p.code || '').toLowerCase().includes(q) ||
+          (p.barcode || '').toLowerCase().includes(q)
+        );
+      })
+      .slice(0, maxItems);
+  }, [products, searchValue, maxItems]);
+
+  // Reset highlight về 0 khi từ khoá thay đổi
+  useEffect(() => {
+    setActiveIndex(0);
+  }, [searchValue]);
+
+  // Cuộn item active vào view
+  useEffect(() => {
+    const el = itemRefs.current[activeIndex];
+    if (el) el.scrollIntoView({ block: 'nearest' });
+  }, [activeIndex]);
+
+  // Click ngoài popover -> đóng
+  useEffect(() => {
+    if (!open) return;
+    const handler = (e: MouseEvent) => {
+      if (!popoverRef.current) return;
+      if (popoverRef.current.contains(e.target as Node)) return;
+      // Cho phép click vào ô search (parent) mà không đóng
+      const target = e.target as HTMLElement;
+      if (target.closest('.ig-search')) return;
+      onRequestClose();
+    };
+    document.addEventListener('mousedown', handler);
+    return () => document.removeEventListener('mousedown', handler);
+  }, [open, onRequestClose]);
+
+  // Keyboard navigation — gắn vào document khi mở
+  useEffect(() => {
+    if (!open) return;
+    const handler = (e: KeyboardEvent) => {
+      if (filtered.length === 0) {
+        if (e.key === 'Escape') onRequestClose();
+        return;
+      }
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        setActiveIndex((i) => Math.min(i + 1, filtered.length - 1));
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        setActiveIndex((i) => Math.max(i - 1, 0));
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        const p = filtered[activeIndex];
+        if (p) onSelectProduct(p);
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        onRequestClose();
+      }
+    };
+    document.addEventListener('keydown', handler);
+    return () => document.removeEventListener('keydown', handler);
+  }, [open, filtered, activeIndex, onSelectProduct, onRequestClose]);
+
+  if (!open) return null;
+
+  return (
+    <div
+      ref={popoverRef}
+      className="ig-popover absolute left-0 right-0 top-full mt-2 z-30 p-0 overflow-hidden"
+      role="listbox"
+    >
+      {filtered.length === 0 ? (
+        <div className="py-8 px-4 text-center">
+          <Package className="w-6 h-6 text-slate-300 mx-auto mb-2" />
+          <p className="ig-muted">Không tìm thấy sản phẩm phù hợp.</p>
+        </div>
+      ) : (
+        <ul className="max-h-[360px] overflow-y-auto py-1">
+          {filtered.map((p, idx) => {
+            const active = idx === activeIndex;
+            const stock = typeof p.quantity === 'number' ? p.quantity : 0;
+            return (
+              <li key={p.id} role="option" aria-selected={active}>
+                <button
+                  ref={(el) => {
+                    itemRefs.current[idx] = el;
+                  }}
+                  type="button"
+                  onMouseEnter={() => setActiveIndex(idx)}
+                  onClick={() => onSelectProduct(p)}
+                  className={`w-full flex items-center gap-3 px-3 py-2.5 text-left transition-colors ${
+                    active ? 'bg-slate-50' : 'hover:bg-slate-50'
+                  }`}
+                >
+                  {/* Icon sản phẩm mặc định */}
+                  <div className="w-9 h-9 rounded border border-slate-200 bg-slate-50 flex items-center justify-center shrink-0">
+                    <Package className="w-4 h-4 text-slate-300" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-[13px] font-medium text-slate-900 truncate">
+                        {p.name}
+                      </span>
+                      {p.code && (
+                        <span className="ig-mono text-slate-400 shrink-0">{p.code}</span>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-3 mt-0.5">
+                      <span className="ig-muted">Tồn: <span className="text-slate-600 ig-num">{stock.toLocaleString('vi-VN')}</span> {p.unit || ''}</span>
+                      {p.category && <span className="ig-muted text-slate-500">DM: {p.category}</span>}
+                      {p.brand && <span className="ig-muted text-slate-500">TH: {p.brand}</span>}
+                    </div>
+                  </div>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+
+      <div className="flex items-center justify-between gap-3 px-3 py-2 border-t border-slate-100 bg-slate-50/50">
+        <span className="ig-muted text-[11px]">
+          {filtered.length} kết quả · <kbd className="ig-search-kbd">↑</kbd> <kbd className="ig-search-kbd">↓</kbd> di chuyển · <kbd className="ig-search-kbd">Enter</kbd> chọn · <kbd className="ig-search-kbd">Esc</kbd> đóng
+        </span>
+      </div>
+    </div>
+  );
+};

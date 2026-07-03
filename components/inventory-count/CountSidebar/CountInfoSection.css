@@ -1,0 +1,39 @@
+/*
+ * ═══════════════════════════════════════════════════════════════
+ *  VIETSALE PRO — CountInfoSection V2 Styles
+ *  Sprint_23: SectionBox + StatusBadge migration
+ *  Design Tokens Only — no hardcoded values.
+ * ═══════════════════════════════════════════════════════════════
+ */
+
+.count-info-section {
+  background: var(--color-bg-primary);
+}
+
+.count-info-code {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-md);
+  font-weight: var(--font-bold);
+  color: var(--color-indigo-600);
+  letter-spacing: var(--tracking-heading);
+}
+
+.count-info-value {
+  font-size: var(--text-md);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-primary);
+}
+
+.count-info-diff {
+  font-size: var(--text-md);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-primary);
+}
+
+.count-info-diff--positive {
+  color: var(--color-text-success);
+}
+
+.count-info-diff--negative {
+  color: var(--color-text-danger);
+}

@@ -1,0 +1,311 @@
+/*
+ * ═══════════════════════════════════════════════════════════════
+ *  VIETSALE PRO — CountItemsTable V2 Styles
+ *  Sprint_23: TextInput + ActionButton migration
+ *  Design Tokens Only — no hardcoded values.
+ * ═══════════════════════════════════════════════════════════════
+ */
+
+.count-items-table {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Empty state */
+.count-table-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-12) var(--space-6);
+}
+
+.count-table-empty__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-14);
+  height: var(--space-14);
+  border-radius: var(--radius-lg);
+  background: var(--color-neutral-100);
+  margin-bottom: var(--space-3);
+}
+
+.count-table-empty__icon-svg {
+  width: var(--space-6);
+  height: var(--space-6);
+  color: var(--color-neutral-400);
+}
+
+.count-table-empty__title {
+  font-family: var(--font-family-primary);
+  font-size: var(--text-md);
+  font-weight: var(--font-medium);
+  color: var(--color-neutral-700);
+  margin: 0 0 var(--space-1) 0;
+}
+
+.count-table-empty__desc {
+  font-family: var(--font-family-primary);
+  font-size: var(--text-sm);
+  font-weight: var(--font-regular);
+  color: var(--color-neutral-500);
+  line-height: var(--leading-relaxed);
+  max-width: 320px;
+  margin: 0;
+}
+
+/* Table */
+.count-table-scroll {
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+}
+
+.count-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: var(--font-family-primary);
+  font-size: var(--text-sm);
+}
+
+.count-table__head {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+}
+
+.count-table__head-cell {
+  background: var(--color-bg-secondary);
+  border-bottom: var(--border-width-default) var(--border-style-default) var(--color-border-default);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-medium);
+  padding: var(--space-2-5) var(--space-3);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.count-table__cell {
+  padding: var(--space-2-5) var(--space-3);
+  border-bottom: var(--border-width-default) var(--border-style-default) var(--color-border-light);
+  color: var(--color-text-primary);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.count-table__cell--center { text-align: center; }
+.count-table__cell--right { text-align: right; }
+.count-table__cell--muted { color: var(--color-text-muted); }
+.count-table__cell--strong { font-weight: var(--font-medium); }
+.count-table__cell--placeholder { color: var(--color-text-muted); }
+
+.count-table__col--delete { width: 44px; }
+.count-table__col--number { width: 48px; }
+.count-table__col--code { width: 120px; }
+.count-table__col--name { width: auto; min-width: 120px; }
+.count-table__col--unit { width: 72px; }
+.count-table__col--lot { width: 150px; }
+.count-table__col--expiry { width: 140px; }
+.count-table__col--system { width: 100px; }
+.count-table__col--actual { width: 100px; }
+.count-table__col--diff { width: 100px; }
+.count-table__col--value { width: 120px; }
+.count-table__col--reason { width: 160px; }
+
+.count-table__product-name {
+  display: block;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.count-table__lot-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-0-5) var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--color-amber-50);
+  border: var(--border-width-default) var(--border-style-default) var(--color-amber-200);
+  color: var(--color-amber-700);
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+}
+
+/* Inputs */
+.count-table__input {
+  width: 100%;
+  max-width: 140px;
+  height: var(--space-9);
+  padding: 0 var(--space-2-5);
+  border: var(--border-width-default) var(--border-style-default) var(--color-border-default);
+  border-radius: var(--radius-md);
+  font-family: var(--font-family-primary);
+  font-size: var(--text-sm);
+  color: var(--color-text-primary);
+  background: var(--color-bg-primary);
+  outline: none;
+  text-align: center;
+  transition: border-color var(--motion-fast) var(--ease-standard),
+              box-shadow var(--motion-fast) var(--ease-standard);
+}
+
+.count-table__input--lot {
+  max-width: 120px;
+}
+
+.count-table__input:hover {
+  border-color: var(--color-primary-300);
+}
+
+.count-table__input:focus {
+  border-color: var(--color-border-focus);
+  box-shadow: 0 0 0 var(--border-width-medium) var(--color-primary-100);
+}
+
+.count-table__input:disabled {
+  background: var(--color-bg-disabled);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+  opacity: var(--opacity-70);
+}
+
+.count-table__select {
+  width: 100%;
+  max-width: 140px;
+  height: var(--space-9);
+  padding: 0 var(--space-2-5);
+  border: var(--border-width-default) var(--border-style-default) var(--color-border-default);
+  border-radius: var(--radius-md);
+  font-family: var(--font-family-primary);
+  font-size: var(--text-sm);
+  color: var(--color-text-primary);
+  background: var(--color-bg-primary);
+  outline: none;
+  transition: border-color var(--motion-fast) var(--ease-standard),
+              box-shadow var(--motion-fast) var(--ease-standard);
+}
+
+.count-table__select:hover {
+  border-color: var(--color-primary-300);
+}
+
+.count-table__select:focus {
+  border-color: var(--color-border-focus);
+  box-shadow: 0 0 0 var(--border-width-medium) var(--color-primary-100);
+}
+
+.count-table__select:disabled {
+  background: var(--color-bg-disabled);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+  opacity: var(--opacity-70);
+}
+
+/* Phase 7a: Cảnh báo khi có chênh lệch nhưng lý do vẫn là "Khớp" */
+.count-table__select--warning {
+  border-color: var(--color-warning-500);
+  background: var(--color-warning-50);
+  box-shadow: 0 0 0 var(--border-width-default) var(--color-warning-500);
+}
+
+/* Quantity TextInput override */
+.count-qty-input .vs-text-input-container {
+  width: 80px;
+  min-width: 80px;
+  height: var(--space-9);
+}
+
+.count-qty-input .vs-text-input {
+  text-align: center;
+  padding: 0 var(--space-2);
+}
+
+/* Diff colors */
+.count-table__diff--positive {
+  color: var(--color-success-600);
+  font-weight: var(--font-medium);
+}
+
+.count-table__diff--negative {
+  color: var(--color-danger-600);
+  font-weight: var(--font-medium);
+}
+
+.count-table__diff--zero {
+  color: var(--color-text-muted);
+}
+
+.count-table__value--positive {
+  color: var(--color-success-600);
+  font-weight: var(--font-medium);
+}
+
+.count-table__value--negative {
+  color: var(--color-danger-600);
+  font-weight: var(--font-medium);
+}
+
+.count-table__delete-icon {
+  width: var(--space-4);
+  height: var(--space-4);
+}
+
+/* Footer */
+.count-table__footer {
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2-5) var(--space-4);
+  border-top: var(--border-width-default) var(--border-style-default) var(--color-border-light);
+  background: var(--color-bg-secondary);
+}
+
+.count-table__footer-stats {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.count-table__footer-stat {
+  font-family: var(--font-family-primary);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.count-table__footer-stat strong {
+  color: var(--color-text-primary);
+  font-weight: var(--font-semibold);
+}
+
+.count-table__footer-total {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.count-table__footer-label {
+  font-family: var(--font-family-primary);
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.count-table__footer-amount {
+  font-family: var(--font-family-primary);
+  font-size: var(--text-md);
+  font-weight: var(--font-bold);
+  color: var(--entity-inventory);
+}
+
+

@@ -1,0 +1,67 @@
+/* ═══════════════════════════════════════════════════════════════
+   DISPOSAL ITEM ROW — V2 Styles
+   Source: MASTER_TABLE_STANDARD_V1 + MASTER_DESIGN_TOKENS_V1
+   Scope: V2 path classes (applied regardless of flag, token-based)
+   ═══════════════════════════════════════════════════════════════ */
+
+.disposal-item-row__cell {
+  padding: var(--space-3) var(--space-4);
+  vertical-align: middle;
+  font-size: var(--text-sm);
+}
+
+.disposal-item-row__cell--center {
+  text-align: center;
+}
+
+.disposal-item-row__cell--right {
+  text-align: right;
+}
+
+.disposal-item-row__cell--action {
+  text-align: center;
+  padding-left: var(--space-3);
+  padding-right: var(--space-3);
+}
+
+.disposal-item-row__cell--code {
+  color: var(--color-primary-600);
+  font-weight: var(--font-medium);
+}
+
+.disposal-item-row__product-name {
+  font-weight: var(--font-medium);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-1);
+}
+
+.disposal-item-row__meta {
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  margin-bottom: var(--space-0-5);
+}
+
+.disposal-item-row__lot-selector {
+  margin-top: var(--space-2);
+}
+
+.disposal-item-row__lot-selected {
+  margin-top: var(--space-2);
+  color: var(--color-success-600);
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+}
+
+.disposal-item-row__qty-input {
+  width: var(--space-20);
+  margin: 0 auto;
+}
+
+.disposal-item-row__cell--value {
+  font-weight: var(--font-medium);
+}
+
+.disposal-item-row__delete-icon {
+  width: var(--space-4);
+  height: var(--space-4);
+}

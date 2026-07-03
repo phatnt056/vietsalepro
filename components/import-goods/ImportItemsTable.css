@@ -1,0 +1,131 @@
+/* ImportItemsTable V2 — token-based table layout */
+.import-items-table {
+  --import-table-border: 1px solid var(--color-border-default);
+}
+
+.import-items-table__scroll {
+  flex: 1;
+  overflow: auto;
+}
+
+.import-items-table__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.import-items-table__head {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--color-bg-secondary);
+}
+
+.import-items-table__head th {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  color: var(--color-neutral-500);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  border-bottom: var(--import-table-border);
+}
+
+.import-items-table__col--action {
+  width: var(--space-11);
+}
+
+.import-items-table__col--index {
+  width: var(--space-12);
+}
+
+.import-items-table__col--code {
+  width: 120px;
+}
+
+.import-items-table__col--unit {
+  width: 80px;
+}
+
+.import-items-table__col--lot {
+  width: 150px;
+}
+
+.import-items-table__col--expiry {
+  width: 140px;
+}
+
+.import-items-table__col--qty {
+  width: 150px;
+}
+
+.import-items-table__col--price,
+.import-items-table__col--discount {
+  width: 120px;
+}
+
+.import-items-table__col--total {
+  width: 140px;
+}
+
+.import-items-table__footer {
+  flex-shrink: 0;
+  border-top: var(--import-table-border);
+  background-color: var(--color-bg-secondary);
+  padding: var(--space-2) var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.import-items-table__footer-stats {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.import-items-table__footer-stat {
+  font-size: var(--text-sm);
+  color: var(--color-neutral-500);
+}
+
+.import-items-table__footer-stat strong {
+  color: var(--color-neutral-700);
+  font-weight: var(--font-semibold);
+}
+
+.import-items-table__footer-total {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.import-items-table__footer-label {
+  font-size: var(--text-xs);
+  color: var(--color-neutral-500);
+  font-weight: var(--font-medium);
+}
+
+.import-items-table__footer-amount {
+  font-size: var(--text-md);
+  font-weight: var(--font-bold);
+  color: var(--color-neutral-900);
+}
+
+.import-items-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-12) var(--space-6);
+}
+
+.import-items-empty__icon {
+  width: var(--space-8);
+  height: var(--space-8);
+  color: var(--color-neutral-400);
+}

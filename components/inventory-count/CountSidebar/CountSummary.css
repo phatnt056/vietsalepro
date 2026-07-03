@@ -1,0 +1,17 @@
+/*
+ * ═══════════════════════════════════════════════════════════════
+ *  VIETSALE PRO — CountSummary V2 Styles
+ *  Sprint_23: SectionBox + SummaryRow migration
+ *  Design Tokens Only — no hardcoded values.
+ * ═══════════════════════════════════════════════════════════════
+ */
+
+.count-summary-section {
+  background: var(--color-bg-primary);
+}
+
+.count-summary-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+}

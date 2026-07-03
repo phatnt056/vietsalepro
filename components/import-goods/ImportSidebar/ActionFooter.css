@@ -1,0 +1,15 @@
+/* ActionFooter V2 — token-based layout */
+.import-action-footer {
+  /* layout spacing handled by VoucherFormLayout action area */
+}
+
+.import-action-footer__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.import-action-footer__icon {
+  width: var(--text-lg);
+  height: var(--text-lg);
+}

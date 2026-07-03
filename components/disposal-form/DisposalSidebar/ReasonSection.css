@@ -1,0 +1,14 @@
+/* ═══════════════════════════════════════════════════════════════
+   DISPOSAL REASON SECTION — V2 Styles
+   Source: MASTER_SECTION_BOX_STANDARD_V1 + MASTER_INPUT_STANDARD_V1
+   Scope: V2 path only (.disposal-reason-section)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Remove default margin from SelectInput wrapper inside SectionContent */
+.disposal-reason-section .vs-select-wrapper {
+  margin: 0;
+}
+
+.disposal-reason-section .vs-select-container {
+  width: 100%;
+}

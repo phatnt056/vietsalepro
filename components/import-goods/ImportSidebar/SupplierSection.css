@@ -1,0 +1,191 @@
+/* SupplierSection V2 — token-based layout */
+.import-supplier-section {
+  /* layout spacing handled by .voucher-sidebar-content gap */
+}
+
+.import-supplier-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.import-supplier-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+}
+
+.import-supplier-card-info {
+  min-width: 0;
+}
+
+.import-supplier-card-name {
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--color-neutral-900);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.import-supplier-card-phone {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-0-5);
+  font-size: var(--text-xs);
+  color: var(--color-neutral-500);
+}
+
+.import-supplier-card-icon {
+  width: var(--text-xs);
+  height: var(--text-xs);
+  color: var(--color-neutral-400);
+}
+
+.import-supplier-card-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
+}
+
+.import-supplier-card-action-icon {
+  width: var(--text-md);
+  height: var(--text-md);
+}
+
+.import-supplier-picker {
+  position: relative;
+}
+
+.import-supplier-search-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.import-supplier-search-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.import-supplier-search-input .vs-text-input-container {
+  min-width: 0;
+  width: 100%;
+}
+
+.import-supplier-search-icon {
+  width: var(--text-lg);
+  height: var(--text-lg);
+  color: var(--color-neutral-400);
+}
+
+.import-supplier-search-action-icon {
+  width: var(--text-md);
+  height: var(--text-md);
+}
+
+.import-supplier-dropdown {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  margin-top: var(--space-1);
+  z-index: 20;
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.import-supplier-list {
+  max-height: 280px;
+  overflow-y: auto;
+  padding: var(--space-1) 0;
+  list-style: none;
+  margin: 0;
+}
+
+.import-supplier-list-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--ease-standard);
+}
+
+.import-supplier-list-item:hover,
+.import-supplier-list-item--active {
+  background-color: var(--color-bg-secondary);
+}
+
+.import-supplier-list-item-info {
+  min-width: 0;
+}
+
+.import-supplier-list-item-name {
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--color-neutral-900);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.import-supplier-list-item-phone {
+  font-size: var(--text-xs);
+  color: var(--color-neutral-500);
+}
+
+.import-supplier-list-item-debt {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-0-5) var(--space-2);
+  border-radius: var(--radius-full);
+  background-color: var(--color-danger-50);
+  color: var(--color-danger-600);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+}
+
+.import-supplier-debt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-3);
+}
+
+.import-supplier-debt-label {
+  font-size: var(--text-sm);
+  color: var(--color-neutral-500);
+}
+
+.import-supplier-debt-value {
+  font-weight: var(--font-semibold);
+  font-family: var(--font-family-mono);
+  color: var(--color-neutral-500);
+}
+
+.import-supplier-debt-value--positive {
+  color: var(--color-danger-600);
+}
+
+.import-supplier-empty-icon {
+  width: var(--space-6);
+  height: var(--space-6);
+  color: var(--color-neutral-400);
+}

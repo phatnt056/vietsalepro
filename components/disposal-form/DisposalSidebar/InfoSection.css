@@ -1,0 +1,23 @@
+/* ═══════════════════════════════════════════════════════════════
+   DISPOSAL INFO SECTION — V2 Styles
+   Source: MASTER_SECTION_BOX_STANDARD_V1 + MASTER_DESIGN_TOKENS_V1
+   Scope: V2 path only (.disposal-info-section)
+   ═══════════════════════════════════════════════════════════════ */
+
+.disposal-info-section .modal-info-grid-value {
+  display: flex;
+  align-items: center;
+}
+
+.disposal-info-value {
+  color: var(--color-text-primary);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+}
+
+.disposal-info-code {
+  font-family: var(--font-family-mono);
+  color: var(--color-primary-600);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+}

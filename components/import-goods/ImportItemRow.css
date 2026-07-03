@@ -1,0 +1,107 @@
+/* ImportItemRow V2 — token-based cell styling */
+.import-item-row__cell {
+  padding: var(--space-2) var(--space-3);
+  vertical-align: middle;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.import-item-row__cell--center {
+  text-align: center;
+}
+
+.import-item-row__cell--right {
+  text-align: right;
+}
+
+.import-item-row__cell--muted {
+  color: var(--color-neutral-500);
+}
+
+.import-item-row__cell--action {
+  text-align: center;
+  width: var(--space-11);
+}
+
+.import-item-row__code {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
+  color: var(--color-neutral-500);
+}
+
+.import-item-row__name {
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--color-neutral-900);
+}
+
+.import-item-row__total {
+  font-weight: var(--font-semibold);
+  color: var(--color-neutral-900);
+  font-family: var(--font-family-mono);
+}
+
+.import-item-row__delete-icon {
+  width: var(--text-md);
+  height: var(--text-md);
+}
+
+.import-item-row__qty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  height: var(--space-9);
+}
+
+.import-item-row__qty-input {
+  width: 72px;
+}
+
+.import-item-row__qty-input .vs-text-input-container,
+.import-item-row__price-input .vs-text-input-container,
+.import-item-row__discount-input .vs-text-input-container {
+  min-width: 0;
+  width: 100%;
+}
+
+.import-item-row__qty-input .vs-text-input-container {
+  padding: 0 var(--space-2);
+}
+
+.import-item-row__qty-input .vs-text-input {
+  text-align: center;
+  padding: 0;
+}
+
+.import-item-row__step-icon {
+  width: var(--text-sm);
+  height: var(--text-sm);
+}
+
+.import-item-row__price-input,
+.import-item-row__discount-input {
+  width: 100px;
+}
+
+.import-item-row__price-input .vs-text-input,
+.import-item-row__discount-input .vs-text-input {
+  text-align: right;
+}
+
+/* Remove default number input spinners for cleaner look */
+.import-item-row__price-input input::-webkit-outer-spin-button,
+.import-item-row__price-input input::-webkit-inner-spin-button,
+.import-item-row__discount-input input::-webkit-outer-spin-button,
+.import-item-row__discount-input input::-webkit-inner-spin-button,
+.import-item-row__qty-input input::-webkit-outer-spin-button,
+.import-item-row__qty-input input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.import-item-row__price-input input[type='number'],
+.import-item-row__discount-input input[type='number'],
+.import-item-row__qty-input input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}

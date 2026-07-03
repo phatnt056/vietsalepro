@@ -1,0 +1,21 @@
+/* ═══════════════════════════════════════════════════════════════
+   DISPOSAL ACTION FOOTER — V2 Styles
+   Source: MASTER_SECTION_BOX_STANDARD_V1 + MASTER_ACTION_BUTTON_STANDARD_V1
+   Scope: V2 path only (.disposal-action-footer)
+   ═══════════════════════════════════════════════════════════════ */
+
+.disposal-action-footer__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.disposal-action-footer .section-content {
+  padding: var(--space-4);
+}
+
+.disposal-action-icon {
+  width: var(--space-4);
+  height: var(--space-4);
+  flex-shrink: 0;
+}

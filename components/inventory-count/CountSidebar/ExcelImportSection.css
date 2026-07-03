@@ -1,0 +1,88 @@
+/*
+ * ═══════════════════════════════════════════════════════════════
+ *  VIETSALE PRO — ExcelImportSection Styles
+ *  Phase 6: Extract inline Tailwind to BEM CSS with design tokens
+ *  Design Tokens Only — no hardcoded values.
+ * ═══════════════════════════════════════════════════════════════
+ */
+
+.excel-import-section {
+  font-size: var(--text-sm);
+  font-weight: var(--font-regular);
+  line-height: var(--leading-normal);
+  color: var(--color-neutral-900);
+}
+
+.excel-import-section__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  margin-bottom: var(--space-3);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-neutral-500);
+}
+
+.excel-import-section__title-icon {
+  width: var(--space-3-5);
+  height: var(--space-3-5);
+  flex-shrink: 0;
+}
+
+.excel-import-section__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2);
+}
+
+.excel-import-section__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1-5);
+  height: var(--space-8);
+  padding: var(--space-1-5) var(--space-3);
+  border: var(--border-width-default) var(--border-style-default);
+  border-radius: var(--radius-md);
+  font-family: var(--font-family-primary);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  line-height: var(--leading-normal);
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--ease-standard),
+              border-color var(--motion-fast) var(--ease-standard),
+              color var(--motion-fast) var(--ease-standard);
+}
+
+.excel-import-section__btn:disabled {
+  opacity: var(--opacity-50);
+  cursor: not-allowed;
+}
+
+.excel-import-section__btn--template {
+  background: var(--color-bg-primary);
+  border-color: var(--color-neutral-200);
+  color: var(--color-neutral-700);
+}
+
+.excel-import-section__btn--template:hover:not(:disabled) {
+  background: var(--color-neutral-50);
+}
+
+.excel-import-section__btn--import {
+  background: var(--color-emerald-50);
+  border-color: var(--color-emerald-200);
+  color: var(--color-emerald-700);
+}
+
+.excel-import-section__btn--import:hover:not(:disabled) {
+  background: var(--color-emerald-100);
+}
+
+.excel-import-section__btn-icon {
+  width: var(--space-3-5);
+  height: var(--space-3-5);
+  flex-shrink: 0;
+}

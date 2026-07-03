@@ -1,0 +1,93 @@
+/* ═══════════════════════════════════════════════════════════════
+   DISPOSAL ITEMS TABLE — V2 Styles
+   Source: MASTER_TABLE_STANDARD_V1 + MASTER_DESIGN_TOKENS_V1
+   Scope: Applied regardless of feature flag; token-based classes.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Empty state icon */
+.disposal-items-empty__icon {
+  width: var(--space-8);
+  height: var(--space-8);
+  color: var(--color-neutral-400);
+}
+
+/* Column widths */
+.disposal-items-table__col--action {
+  width: 44px;
+}
+
+.disposal-items-table__col--index {
+  width: 48px;
+}
+
+.disposal-items-table__col--code {
+  width: 120px;
+}
+
+.disposal-items-table__col--unit {
+  width: 80px;
+}
+
+.disposal-items-table__col--qty {
+  width: 140px;
+}
+
+.disposal-items-table__col--price {
+  width: 120px;
+}
+
+.disposal-items-table__col--value {
+  width: 140px;
+}
+
+/* Footer container */
+.disposal-items-table__footer {
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-border-light);
+  background-color: var(--color-bg-secondary);
+}
+
+/* Footer stats group */
+.disposal-items-table__footer-stats {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+/* Footer stat label/value */
+.disposal-items-table__footer-stat {
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+.disposal-items-table__footer-stat strong {
+  color: var(--color-text-primary);
+  font-weight: var(--font-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Footer total group */
+.disposal-items-table__footer-total {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.disposal-items-table__footer-label {
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+}
+
+.disposal-items-table__footer-amount {
+  color: var(--color-text-primary);
+  font-size: var(--text-md);
+  font-weight: var(--font-bold);
+  font-variant-numeric: tabular-nums;
+}
